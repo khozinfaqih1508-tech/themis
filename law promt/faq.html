@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ Klinik Hukum</title>
+<link rel="stylesheet" href="navbar.css">
+<script src="navbar.js" defer></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background: linear-gradient(135deg,#2b0a12,#7b1e3a,#f5f5f5);
+}
+
+.faq-wrapper{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* CONTAINER GLASS */
+.container{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:25px;
+    color:white;
+}
+
+.header h1{
+    font-size:32px;
+    font-weight:700;
+}
+
+.header p{
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* FAQ ITEM */
+.faq{
+    margin-top:15px;
+}
+
+/* ACCORDION */
+details{
+    background:rgba(255,255,255,0.9);
+    border-radius:12px;
+    margin-bottom:15px;
+    overflow:hidden;
+    transition:0.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+details:hover{
+    transform:translateY(-3px);
+}
+
+/* SUMMARY */
+summary{
+    list-style:none;
+    cursor:pointer;
+    padding:18px 20px;
+    font-weight:600;
+    font-size:16px;
+    color:#7b1e3a;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+/* ICON */
+summary::after{
+    content:"+";
+    font-size:20px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+details[open] summary::after{
+    content:"−";
+}
+
+/* CONTENT */
+.content{
+    padding:0 20px 18px 20px;
+    color:#444;
+    line-height:1.7;
+    font-size:14px;
+    animation:fade 0.3s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(-5px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.content h4{
+    margin-top:10px;
+    color:#7b1e3a;
+}
+
+.content ul{
+    margin-left:18px;
+    margin-top:5px;
+}
+
+/* TITLE SMALL */
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    background:white;
+    color:#7b1e3a;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+@media(max-width:600px){
+    .header h1{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="universal-navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">Themis<span>Law</span></a>
+        <button class="navbar-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="artikel.html">Artikel</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="konsultasi.html">Konsultasi</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="faq-wrapper">
+<div class="container">
+
+    <div class="header">
+        
+        <h1>Pertanyaan Seputar Hukum</h1>
+        <p>Informasi dasar hukum Indonesia secara lengkap & mudah dipahami</p>
+    </div>
+
+    <div class="faq">
+
+        <details>
+            <summary>Apa itu Hukum?</summary>
+            <div class="content">
+                Hukum adalah seperangkat aturan yang mengatur kehidupan masyarakat untuk menciptakan ketertiban dan keadilan.
+
+                <h4>Ciri-ciri:</h4>
+                <ul>
+                    <li>Mengikat semua orang</li>
+                    <li>Memiliki sanksi</li>
+                    <li>Dibuat oleh lembaga resmi</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>Apa tujuan Hukum?</summary>
+            <div class="content">
+                Tujuan hukum adalah menciptakan keadilan, kepastian hukum, dan ketertiban masyarakat.
+
+                <h4>Tujuan utama:</h4>
+                <ul>
+                    <li>Keadilan sosial</li>
+                    <li>Perlindungan hak warga negara</li>
+                    <li>Keteraturan masyarakat</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>Apa saja sumber Hukum di Indonesia?</summary>
+            <div class="content">
+                Sumber hukum Indonesia berasal dari aturan resmi dan kebiasaan yang berlaku.
+
+                <h4>Sumber hukum:</h4>
+                <ul>
+                    <li>UUD 1945</li>
+                    <li>Undang-undang</li>
+                    <li>Peraturan pemerintah</li>
+                    <li>Yurisprudensi</li>
+                    <li>Hukum adat</li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>Apa fungsi Hukum?</summary>
+            <div class="content">
+                Hukum berfungsi mengatur kehidupan masyarakat agar tertib dan adil.
+
+                <h4>Fungsi:</h4>
+                <ul>
+                    <li>Pengatur masyarakat</li>
+                    <li>Alat penyelesaian konflik</li>
+                    <li>Perlindungan hak</li>
+                </ul>
+            </div>
+        </details>
+
+    </div>
+
+</div>
+</div>
+
+
+
+</body>
+</html>

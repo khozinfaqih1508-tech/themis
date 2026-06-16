@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Elegan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar.css">
+<script src="navbar.js" defer></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #630d0d, #000000);
+}
+
+/* HEADER */
+header{
+    background: linear-gradient(135deg, #7b0f2f, #a3153d);
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+    opacity:0.9;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* BOX */
+.profile-box{
+    background:rgb(93, 7, 7);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    margin-top:-40px;
+}
+
+/* INFO */
+.info{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.info h2{
+    color:#ffffff;
+    font-size:28px;
+}
+
+.info p{
+    color:#555;
+    margin-top:8px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+@media(max-width:768px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* CARD */
+.card{
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+    background:white;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+/* hover zoom */
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card:hover{
+    box-shadow:0 10px 25px rgba(123,15,47,0.4);
+}
+
+/* overlay */
+.card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(123,15,47,0.35), transparent);
+    pointer-events:none;
+}
+
+/* TEXT CARD */
+.card-info{
+    padding:12px;
+    text-align:center;
+}
+
+.card-info h3{
+    font-size:16px;
+    color:#000000;
+}
+
+.card-info p{
+    font-size:13px;
+    color:#555;
+    margin-top:3px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    color:#777;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="universal-navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">Themis<span>Law</span></a>
+        <button class="navbar-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="artikel.html">Artikel</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="konsultasi.html">Konsultasi</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="profile-box">
+
+        <div class="info">
+            <h2>Data Profil</h2>
+            <p></p>
+        </div>
+
+        <!-- 3 ATAS -->
+        <div class="grid">
+
+            <div class="card">
+                <img src="./img/fahmi 2.jpeg">
+                <div class="card-info">
+                    <h3>Ibnu Fahmi Asauqi</h3>
+                    <h3>Hukum Pidana Islam</h3>
+                    <p>NIM: 1253060112</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="./img/khozin.jpeg">
+                <div class="card-info">
+                    <h3>Muhammad Khozin Faqih Annafi</h3>
+                    <h3>Hukum Pidana Islam</h3>
+                    <p>NIM: 1253060017</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="./img/fatin2.jpeg">
+                <div class="card-info">
+                    <h3>Muhammad Fathin Rabbani</h3>
+                    <h3>Hukum Pidana Islam</h3>
+                    <p>NIM: 1253060106</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3 BAWAH -->
+        <div class="grid">
+
+            <div class="card">
+                <img src="./img/nada.jpeg">
+                <div class="card-info">
+                    <h3>Qothrunnadaa</h3>
+                    <h3>Hukum Pidana Islam</h3>
+                    <p>NIM: 1253060118</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="./img/irma.jpeg">
+                <div class="card-info">
+                    <h3>Irma Ramadhani</h3>
+                    <h3>Hukum Pidana Islam</h3>
+                    <p>NIM: 1253060101</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="./img/dina.jpeg">
+                <div class="card-info">
+                    <h3>Dina Rahmawati</h3>
+                    <h3>Hukum Pidana Islam</h3>
+                    <p>NIM: 1253060119</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+</body>
+</html>

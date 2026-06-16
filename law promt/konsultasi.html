@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konsultasi Hukum Online</title>
+<link rel="stylesheet" href="navbar.css">
+<script src="navbar.js" defer></script>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+        background: linear-gradient(135deg,#2b0000,#5c0000,#ffffff);
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .chat-wrapper{
+        flex:1;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px 20px;
+    }
+
+    .container{
+        width:100%;
+        max-width:900px;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border:1px solid rgba(255,255,255,0.3);
+        border-radius:20px;
+        overflow:hidden;
+        box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .header{
+        background: linear-gradient(90deg,#5b0c0c,#5c0808);
+        padding:20px;
+        text-align:center;
+        color:white;
+    }
+
+    .header h1{
+        font-size:24px;
+        letter-spacing:1px;
+    }
+
+    .chat-box{
+        height:400px;
+        overflow-y:auto;
+        padding:20px;
+        background: rgba(255,255,255,0.9);
+    }
+
+    .message{
+        margin-bottom:15px;
+        display:flex;
+    }
+
+    .user{
+        justify-content:flex-end;
+    }
+
+    .bot{
+        justify-content:flex-start;
+    }
+
+    .bubble{
+        max-width:70%;
+        padding:12px 15px;
+        border-radius:15px;
+        font-size:14px;
+        line-height:1.4;
+        box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .user .bubble{
+        background:#800000;
+        color:white;
+        border-bottom-right-radius:0;
+    }
+
+    .bot .bubble{
+        background:#f1f1f1;
+        color:#333;
+        border-bottom-left-radius:0;
+    }
+
+    .form{
+        display:flex;
+        padding:15px;
+        gap:10px;
+        background:#fff;
+    }
+
+    input{
+        flex:1;
+        padding:12px;
+        border:2px solid #800000;
+        border-radius:10px;
+        outline:none;
+    }
+
+    button{
+        background:#800000;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:10px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#b30000;
+    }
+
+</style>
+</head>
+
+<body>
+
+<nav class="universal-navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">Themis<span>Law</span></a>
+        <button class="navbar-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="artikel.html">Artikel</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="konsultasi.html">Konsultasi</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="chat-wrapper">
+    <div class="container">
+        <div class="header">
+            <h1>Konsultasi Hukum Online ⚖️</h1>
+            <p style="font-size:13px;">Anda hanya dapat bertanya dengan keywords cerai, pidana, warisan, perdata, hutang</p>
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="form">
+            <input type="text" id="userInput" placeholder="Tulis pertanyaan hukum Anda...">
+            <button onclick="sendMessage()">Kirim</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let text = input.value.trim();
+    if(text === "") return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        addMessage(autoReply(text), "bot");
+    }, 600);
+}
+
+function addMessage(text, type){
+    let chatBox = document.getElementById("chatBox");
+
+    let msg = document.createElement("div");
+    msg.classList.add("message", type);
+
+    let bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+    bubble.innerText = text;
+
+    msg.appendChild(bubble);
+    chatBox.appendChild(msg);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// AUTO REPLY LOGIC
+function autoReply(text){
+    text = text.toLowerCase();
+
+    if(text.includes("cerai") || text.includes("perceraian")){
+        return "Perceraian adalah putusnya hubungan perkawinan antara suami dan istri yang dilakukan melalui putusan pengadilan. Dasar hukum perceraian di Indonesia diatur dalam Undang-Undang Nomor 1 Tahun 1974 tentang Perkawinan Pasal 39 yang menyatakan bahwa perceraian hanya dapat dilakukan di depan sidang pengadilan setelah upaya perdamaian tidak berhasil. Alasan perceraian diatur lebih lanjut dalam Peraturan Pemerintah Nomor 9 Tahun 1975, seperti perselisihan terus-menerus, perselingkuhan, penelantaran, atau kekerasan dalam rumah tangga. Perceraian menimbulkan akibat hukum berupa pengaturan hak asuh anak, nafkah, dan pembagian harta bersama sesuai ketentuan yang berlaku.";
+    }
+    else if(text.includes("pidana") || text.includes("penjara")){
+        return "Pidana adalah sanksi yang dijatuhkan kepada seseorang yang terbukti melakukan tindak pidana. Dasar hukum pidana di Indonesia diatur dalam Kitab Undang-Undang Hukum Pidana, khususnya Pasal 10 yang mengatur jenis-jenis pidana. Sanksi pidana meliputi pidana pokok seperti pidana penjara, kurungan, denda, dan pidana tambahan seperti pencabutan hak tertentu atau perampasan barang tertentu. Pidana bertujuan untuk menegakkan hukum, memberikan efek jera kepada pelaku, serta melindungi ketertiban dan keamanan masyarakat.";
+    }
+    else if(text.includes("warisan")){
+        return "Warisan adalah pengalihan hak dan kewajiban atas harta peninggalan seseorang yang telah meninggal dunia kepada ahli warisnya. Dasar hukum warisan di Indonesia bagi umat Islam diatur dalam Kompilasi Hukum Islam, khususnya Pasal 171–214, sedangkan secara umum juga diatur dalam Kitab Undang-Undang Hukum Perdata. Pembagian warisan dilakukan setelah diselesaikannya biaya pemakaman, utang, dan wasiat pewaris. Apabila terjadi sengketa warisan, penyelesaiannya dapat dilakukan melalui pengadilan sesuai dengan ketentuan hukum yang berlaku.";
+    }
+    else if(text.includes("perdata") || text.includes("perdata")){
+        return "Perdata adalah hukum yang mengatur hubungan antara individu atau badan hukum mengenai hak dan kewajiban dalam kehidupan bermasyarakat. Dasar hukum perdata di Indonesia diatur dalam Kitab Undang-Undang Hukum Perdata (KUHPerdata). Sengketa perdata dapat berupa masalah perjanjian, utang-piutang, warisan, perkawinan, atau kepemilikan harta benda. Sanksi dalam hukum perdata umumnya berupa ganti rugi, pemenuhan prestasi, pembatalan perjanjian, atau tindakan hukum lain yang bertujuan memulihkan hak pihak yang dirugikan.";
+    }
+    else if(text.includes("hutang") || text.includes("utang")){
+        return "Utang adalah kewajiban seseorang atau pihak tertentu untuk membayar sejumlah uang atau memenuhi suatu prestasi kepada pihak lain berdasarkan perjanjian atau ketentuan hukum. Dasar hukum mengenai utang di Indonesia diatur dalam Kitab Undang-Undang Hukum Perdata, khususnya Pasal 1754 yang mengatur perjanjian pinjam-meminjam. Apabila debitur tidak memenuhi kewajibannya (wanprestasi), maka dapat dikenakan sanksi perdata berupa pembayaran ganti rugi, bunga, biaya perkara, atau pemenuhan kewajiban sebagaimana telah diperjanjikan.";
+    }
+    else{
+        return "Terima kasih atas pertanyaan Anda. Untuk analisis lebih lanjut, silakan jelaskan lebih detail masalah hukum Anda.";
+    }
+}
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klinik Hukum Akademik</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar.css">
+<script src="navbar.js" defer></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --primary:#6d071a;
+    --secondary:#8b1538;
+    --accent:#a61c3c;
+    --accent-light:#c7365c;
+    --white:#ffffff;
+    --light:#fafafa;
+    --gray:#6b7280;
+}
+
+body{
+    background:#ffffff;
+    color:#2d2d2d;
+}
+
+/* NAVBAR STYLES MOVED TO NAVBAR.CSS */
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(
+        rgba(241, 236, 237, 0.85),
+        rgba(139,21,56,.75)
+    ),
+    url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+    animation:fadeUp 1s ease;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ffe8ee;
+}
+
+.hero p{
+    line-height:1.8;
+    margin-bottom:30px;
+    color:#f8f8f8;
+}
+
+.btn{
+    display:inline-block;
+    background:linear-gradient(
+        135deg,
+        #6d071a,
+        #a61c3c
+    );
+    color:white;
+    text-decoration:none;
+    padding:14px 32px;
+    border-radius:50px;
+    transition:.3s;
+    font-weight:600;
+    box-shadow:0 5px 20px rgba(109,7,26,.2);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* SECTION */
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:#6d071a;
+}
+
+.section-title p{
+    color:#6b7280;
+}
+
+/* CARD */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    transition:.4s;
+    border:1px solid rgba(109,7,26,.08);
+    box-shadow:0 10px 20px rgba(109,7,26,.10);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:#8b1538;
+    margin-bottom:15px;
+}
+
+/* STATS */
+.stats{
+    background:linear-gradient(
+        135deg,
+        #6d071a,
+        #8b1538
+    );
+    color:white;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    text-align:center;
+    gap:20px;
+}
+
+.stat-box h2{
+    font-size:45px;
+    color:#ffe5ea;
+}
+
+/* FORM */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,
+textarea{
+    background:white;
+    border:1px solid #ddd;
+    padding:16px;
+    border-radius:12px;
+    color:#2d2d2d;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:#8b1538;
+}
+
+textarea{
+    resize:none;
+    height:150px;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+}
+
+/* FAQ */
+.faq-item{
+    background:white;
+    padding:25px;
+    border-left:5px solid #8b1538;
+    margin-bottom:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(109,7,26,.08);
+}
+
+/* KONTAK */
+.contact-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(109,7,26,.08);
+}
+
+footer{
+    background:#6d071a;
+    text-align:center;
+    padding:45px 20px;
+}
+
+footer p{
+    color:#f4dce2;
+    line-height:1.8;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="universal-navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">Themis<span>Law</span></a>
+        <button class="navbar-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="artikel.html">Artikel</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="konsultasi.html">Konsultasi</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+
+<h1>
+Themis <span>Law</span>
+</h1>
+
+<p>
+Media edukasi hukum dan simulasi konsultasi akademik
+yang membantu masyarakat memahami hukum pidana,
+perdata, waris Islam, dan penyuluhan hukum.
+</p>
+
+<a href="konsultasi.html" class="btn">
+Konsultasi Sekarang
+</a>
+
+</div>
+</section>
+
+
+
+</body>
+</html>

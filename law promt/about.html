@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>About Us - Klinik Hukum</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <script src="navbar.js" defer></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#fff;
+            overflow-x:hidden;
+        }
+
+        :root{
+            --maroon:#6D071A;
+            --maroon2:#8B1025;
+            --white:#ffffff;
+            --soft:#f7f3f4;
+            --gold:#d4af37;
+            --shadow:0 15px 40px rgba(109,7,26,0.15);
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        /* HERO */
+        .hero{
+            min-height:100vh;
+            background:
+            linear-gradient(rgba(60,0,10,.85), rgba(109,7,26,.92)),
+            url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80');
+            background-size:cover;
+            background-position:center;
+            position:relative;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            color:white;
+            padding:30px;
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:
+            radial-gradient(circle at top left,
+            rgba(255,255,255,.08),
+            transparent 40%);
+        }
+
+        .hero-content{
+            max-width:900px;
+            position:relative;
+            z-index:2;
+            animation:fadeUp 1s ease;
+        }
+
+        .badge{
+            display:inline-block;
+            padding:10px 25px;
+            background:rgba(255,255,255,.15);
+            border:1px solid rgba(255,255,255,.25);
+            border-radius:50px;
+            backdrop-filter:blur(10px);
+            margin-bottom:20px;
+            font-size:14px;
+        }
+
+        .hero h1{
+            font-size:4rem;
+            font-weight:800;
+            line-height:1.2;
+            margin-bottom:20px;
+        }
+
+        .hero h1 span{
+            color:#ffd8df;
+        }
+
+        .hero p{
+            font-size:18px;
+            opacity:.95;
+            line-height:1.8;
+            margin-bottom:35px;
+        }
+
+        .btn{
+            display:inline-block;
+            background:white;
+            color:var(--maroon);
+            padding:15px 35px;
+            border-radius:50px;
+            text-decoration:none;
+            font-weight:600;
+            transition:.4s;
+            box-shadow:0 10px 30px rgba(0,0,0,.2);
+        }
+
+        .btn:hover{
+            transform:translateY(-5px);
+        }
+
+        /* ABOUT */
+        .section{
+            padding:100px 8%;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+            color:var(--maroon);
+            margin-bottom:15px;
+        }
+
+        .section-title p{
+            color:#666;
+            max-width:700px;
+            margin:auto;
+        }
+
+        .about-wrapper{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .about-img{
+            position:relative;
+        }
+
+        .about-img img{
+            width:100%;
+            border-radius:30px;
+            box-shadow:var(--shadow);
+        }
+
+        .about-card{
+            position:absolute;
+            bottom:-30px;
+            right:-20px;
+            background:var(--maroon);
+            color:white;
+            padding:25px;
+            border-radius:20px;
+            width:220px;
+            box-shadow:var(--shadow);
+        }
+
+        .about-card h3{
+            font-size:35px;
+        }
+
+        .about-text h2{
+            color:var(--maroon);
+            font-size:40px;
+            margin-bottom:20px;
+        }
+
+        .about-text p{
+            color:#555;
+            line-height:1.9;
+            margin-bottom:20px;
+        }
+
+        /* CARDS */
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+            margin-top:50px;
+        }
+
+        .card{
+            background:white;
+            border-radius:25px;
+            padding:35px;
+            box-shadow:var(--shadow);
+            transition:.4s;
+            border:1px solid rgba(109,7,26,.08);
+            position:relative;
+            overflow:hidden;
+        }
+
+        .card::before{
+            content:'';
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:6px;
+            background:linear-gradient(to right,var(--maroon),#b31b34);
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .icon{
+            width:70px;
+            height:70px;
+            background:rgba(109,7,26,.1);
+            border-radius:20px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:28px;
+            color:var(--maroon);
+            margin-bottom:20px;
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:var(--maroon);
+        }
+
+        .card p{
+            color:#666;
+            line-height:1.8;
+        }
+
+        /* VISION */
+        .vision{
+            background:linear-gradient(135deg,#5d0015,#7f1026);
+            color:white;
+            border-radius:40px;
+            padding:60px;
+            margin-top:100px;
+        }
+
+        .vision-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:40px;
+        }
+
+        .vision-box{
+            background:rgba(255,255,255,.08);
+            padding:35px;
+            border-radius:25px;
+            backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,.1);
+        }
+
+        .vision-box h3{
+            margin-bottom:15px;
+            font-size:28px;
+        }
+
+        /* STATS */
+        .stats{
+            margin-top:80px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:30px;
+        }
+
+        .stat{
+            text-align:center;
+            background:#fff;
+            padding:40px;
+            border-radius:25px;
+            box-shadow:var(--shadow);
+        }
+
+        .stat h2{
+            color:var(--maroon);
+            font-size:45px;
+        }
+
+        footer{
+            background:#4b0011;
+            color:white;
+            text-align:center;
+            padding:30px;
+            margin-top:80px;
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(50px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @media(max-width:900px){
+            .section {
+                padding: 60px 20px;
+            }
+
+            .hero h1{
+                font-size:2.5rem;
+            }
+
+            .about-wrapper{
+                grid-template-columns:1fr;
+            }
+
+            .about-card{
+                position:relative;
+                right:0;
+                bottom:0;
+                margin-top:20px;
+            }
+
+            .vision{
+                padding:25px;
+                margin-top:50px;
+                border-radius:20px;
+            }
+
+            .vision-grid {
+                gap: 20px;
+            }
+
+            .vision-box {
+                padding: 20px;
+                border-radius: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="universal-navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">Themis<span>Law</span></a>
+            <button class="navbar-hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html">Service</a></li>
+                <li><a href="artikel.html">Artikel</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="konsultasi.html">Konsultasi</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">
+                ⚖️ Profesional • Berintegritas • Terpercaya
+            </div>
+
+            <h1>Tentang <span> Hukum</span></h1>
+
+            <p>
+                Kami hadir sebagai pusat pelayanan hukum yang profesional,
+                edukatif, dan terpercaya dalam memberikan konsultasi, pendampingan,
+                serta solusi hukum yang berkeadilan bagi masyarakat.
+            </p>
+
+            <a href="#about" class="btn">
+                Pelajari Lebih Lanjut
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-title">
+            <h2>Siapa Kami?</h2>
+            <p>
+                Lembaga hukum profesional yang menjunjung tinggi keadilan,
+                integritas, dan pelayanan hukum yang berkualitas.
+            </p>
+        </div>
+
+        <div class="about-wrapper">
+
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80">
+
+                
+            </div>
+
+            <div class="about-text">
+                <h2>Mengutamakan Keadilan dan Profesionalisme</h2>
+
+                <p>
+                    Klinik Hukum hadir untuk memberikan pelayanan hukum
+                    yang transparan, terpercaya, dan profesional bagi
+                    masyarakat. Kami percaya bahwa setiap individu berhak
+                    memperoleh akses terhadap keadilan.
+                </p>
+
+                <p>
+                    Dengan tim yang kompeten dan berpengalaman, kami
+                    menyediakan layanan konsultasi hukum, pendampingan,
+                    edukasi hukum, hingga advokasi secara profesional
+                    dan berintegritas tinggi.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- CARD -->
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">
+                    <i class="fas fa-scale-balanced"></i>
+                </div>
+                <h3>Berkeadilan</h3>
+                <p>
+                    Menjunjung tinggi nilai keadilan dan perlindungan hukum
+                    untuk seluruh lapisan masyarakat.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h3>Profesional</h3>
+                <p>
+                    Didukung tim hukum profesional dengan pendekatan yang
+                    objektif dan solutif.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <h3>Integritas</h3>
+                <p>
+                    Berkomitmen menjaga etika, transparansi, dan kepercayaan
+                    dalam setiap layanan.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- VISION -->
+        <div class="vision">
+            <div class="vision-grid">
+
+                <div class="vision-box">
+                    <h3>Visi</h3>
+                    <p>
+                        Menjadi lembaga pelayanan hukum terpercaya yang
+                        memberikan kontribusi nyata terhadap terciptanya
+                        keadilan dan kesadaran hukum masyarakat.
+                    </p>
+                </div>
+
+                <div class="vision-box">
+                    <h3>Misi</h3>
+                    <p>
+                        Memberikan pelayanan hukum berkualitas, edukasi hukum,
+                        konsultasi, serta pendampingan profesional dengan
+                        menjunjung tinggi integritas.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        
+
+    </section>
+
+    
+
+</body>
+</html>

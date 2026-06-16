@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Klinik Hukum</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar.css">
+<script src="navbar.js" defer></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f7f7f7;
+}
+
+/* NAVBAR STYLES MOVED TO NAVBAR.CSS */
+
+/* HERO */
+.hero{
+    height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    background:
+    linear-gradient(rgba(115, 38, 60, 0.701),rgba(78, 2, 25, 0.85)),
+    url('https://images.unsplash.com/photo-1528747045269-390fe33c19c1');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h2{
+    font-size:32px;
+}
+
+/* CONTAINER */
+.container{
+    padding:40px;
+}
+
+.section-title{
+    font-size:22px;
+    margin-bottom:20px;
+    color:#7b1e3a;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+    border-top:4px solid #7b1e3a;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card h3{
+    font-size:15px;
+    margin-bottom:10px;
+}
+
+.card a{
+    display:inline-block;
+    padding:8px 12px;
+    background:#7b1e3a;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:13px;
+}
+
+.card a:hover{
+    background:#5a1529;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#7b1e3a;
+    color:white;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="universal-navbar">
+    <div class="navbar-container">
+        <a href="index.html" class="navbar-logo">Themis<span>Law</span></a>
+        <button class="navbar-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="navbar-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="artikel.html">Artikel</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="konsultasi.html">Konsultasi</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="hero">
+    <div>
+        <h2>Dashboard Klinik Hukum Akademik</h2>
+        <p>Referensi hukum modern, lengkap & terpercaya</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="section-title">📚 Artikel Hukum</div>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="https://images.pexels.com/photos/5668473/pexels-photo-5668473.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <div class="card-content">
+                <h3>Dasar Hukum Perdata</h3>
+                <a href="https://books.google.co.id/books?hl=id&lr=&id=QLAcEQAAQBAJ" target="_blank">Baca</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.pexels.com/photos/4427430/pexels-photo-4427430.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <div class="card-content">
+                <h3>Hukum Pidana Indonesia</h3>
+                <a href="https://books.google.co.id/books?hl=id&lr=&id=qFD5DwAAQBAJ" target="_blank">Baca</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.pexels.com/photos/5668481/pexels-photo-5668481.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <div class="card-content">
+                <h3>Hukum Bisnis</h3>
+                <a href="https://books.google.co.id/books?hl=id&lr=&id=A7-NDwAAQBAJ" target="_blank">Baca</a>
+            </div>
+        </div>
+
+        <div class="card">
+    <img src="https://images.pexels.com/photos/4386398/pexels-photo-4386398.jpeg?auto=compress&cs=tinysrgb&w=800">
+    <div class="card-content">
+        <h3>Hak Asasi Manusia (HAM)</h3>
+        <a href="https://pusham.uii.ac.id/wp-content/uploads/2019/12/BUKU-HUKUM-HAM-Suparman-Marzuki.pdf" target="_blank">
+            Baca Artikel
+        </a>
+    </div>
+</div>
+    </div>
+</div>
+
+
+
+</body>
+</html>

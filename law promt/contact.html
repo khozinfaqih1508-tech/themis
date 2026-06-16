@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #3b0a0a, #7a1e1e);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .left {
+      background: linear-gradient(160deg, #5c1212, #2a0505);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .left p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .info {
+      margin-top: 25px;
+    }
+
+    .info div {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .right {
+      background: #fff;
+      color: #333;
+      padding: 40px;
+    }
+
+    .right h3 {
+      margin-bottom: 20px;
+      color: #7a1e1e;
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #7a1e1e;
+      box-shadow: 0 0 8px rgba(122, 30, 30, 0.3);
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7a1e1e, #3b0a0a);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .left, .right {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+      <h2>Contact Us</h2>
+      <p>
+        Kami siap membantu Anda. Silakan hubungi kami melalui form atau informasi di bawah ini.
+        Respon cepat dan pelayanan profesional.
+      </p>
+
+      <div class="info">
+        <div>📍 Alamat: Jl. A.H. Nasution No. 105, Cipadung, Kec. Cibiru, Kota Bandung, Jawa Barat</div>
+        <div>📞 Telepon: +62 896-8749-5345</div>
+        <div>✉ Email: hukumkonsultasi3@gmail.com</div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+      <h3>Kirim Pesan</h3>
+
+      <form>
+        <div class="form-group">
+          <input type="text" placeholder="Nama Anda" required>
+        </div>
+
+        <div class="form-group">
+          <input type="email" placeholder="Email Anda" required>
+        </div>
+
+        <div class="form-group">
+          <input type="text" placeholder="Subjek">
+        </div>
+
+        <div class="form-group">
+          <textarea placeholder="Tulis pesan Anda..." required></textarea>
+        </div>
+
+        <button type="submit">Kirim Pesan</button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>
